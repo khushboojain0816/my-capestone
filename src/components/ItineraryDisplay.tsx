@@ -48,7 +48,7 @@ export default function ItineraryDisplay({ itinerary, onReset }: Props) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-6 text-white">
+      <div className="bg-gradient-to-r from-[#C8102E] to-[#8B0000] rounded-2xl p-6 text-white">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold">{itinerary.destination}</h2>
@@ -71,7 +71,7 @@ export default function ItineraryDisplay({ itinerary, onReset }: Props) {
             onClick={() => setOpenDay(day.day)}
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${
               openDay === day.day
-                ? "bg-blue-600 text-white shadow"
+                ? "bg-[#C8102E] text-white shadow"
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
@@ -87,7 +87,7 @@ export default function ItineraryDisplay({ itinerary, onReset }: Props) {
           <div key={day.day} className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
             {/* Day header */}
             <div className="bg-gray-50 px-5 py-4 border-b border-gray-100 flex items-center gap-3">
-              <span className="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+              <span className="bg-[#C8102E] text-white text-xs font-bold px-2.5 py-1 rounded-full">
                 Day {day.day}
               </span>
               <h3 className="font-semibold text-gray-800">{day.title}</h3>
@@ -147,13 +147,13 @@ function ActivityRow({ activity, isLast }: { activity: Activity; isLast: boolean
     <div className={`flex gap-4 ${isLast ? "" : "pb-6"}`}>
       {/* Time column */}
       <div className="w-[52px] shrink-0 pt-0.5 text-right">
-        <span className="text-xs font-bold text-blue-600 leading-tight block">{activity.time}</span>
+        <span className="text-xs font-bold text-[#C8102E] leading-tight block">{activity.time}</span>
         <span className="text-[10px] text-gray-400 leading-tight block">{activity.duration}</span>
       </div>
 
       {/* Dot on the line */}
       <div className="relative flex flex-col items-center" style={{ width: 0 }}>
-        <div className="w-3 h-3 rounded-full bg-blue-600 border-2 border-white shadow ring-1 ring-blue-200 mt-1 shrink-0" />
+        <div className="w-3 h-3 rounded-full bg-[#C8102E] border-2 border-white shadow ring-1 ring-red-200 mt-1 shrink-0" />
       </div>
 
       {/* Content */}
@@ -164,7 +164,7 @@ function ActivityRow({ activity, isLast }: { activity: Activity; isLast: boolean
             href={mapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2 py-0.5 rounded-full transition-colors shrink-0"
+            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#C8102E] hover:text-[#8B0000] bg-red-50 hover:bg-red-100 px-2 py-0.5 rounded-full transition-colors shrink-0"
           >
             <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>

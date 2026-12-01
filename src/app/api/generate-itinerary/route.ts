@@ -99,8 +99,7 @@ Rules:
       if (err.status === 401) {
         message = "Invalid OpenAI API key. Check your .env.local file.";
       } else if (err.status === 429 || err.code === "insufficient_quota") {
-        message =
-          "No OpenAI API credits. Add credits at platform.openai.com/billing — a ChatGPT Plus subscription does NOT include API credits.";
+        message = "No OpenAI API credits. Add credits at platform.openai.com/billing — a ChatGPT Plus subscription does NOT include API credits.";
       } else if (typeof err.message === "string" && err.message) {
         message = err.message;
       }
